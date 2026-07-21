@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  </head>
+  <body style="width: 30rem">
+    <div
+      style="
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        overflow: hidden;
+        background-color: #f9fafb;
+        padding: 3rem 2.5rem;
+      "
+    >
+      <div
+        style="
+          position: absolute;
+          background: url(https://play.tailwindcss.com/img/grid.svg) center;
+          mask-image: linear-gradient(180deg, white, rgba(255, 255, 255, 0));
+        "
+      ></div>
+      <div
+        style="
+          position: relative;
+          background-color: #ffffff;
+          padding: 2.5rem 1.5rem 2rem 1.5rem;
+          box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+            0 4px 6px -2px rgba(0, 0, 0, 0.05);
+          border: 1px solid rgba(107, 114, 128, 0.2);
+          margin: 0 auto;
+          border-radius: 0.375rem;
+          text-align: center;
+        "
+      >
+        <h1
+          style="
+            font-weight: bold;
+            font-size: 2em;
+            margin-bottom: 0.5rem;
+            color: #5d54c1;
+          "
+        >
+          Meeting Tracker
+        </h1>
+        <p>
+          Open "Show Everyone" panel & click the participant checkbox to mark
+          them 😁
+        </p>
+      </div>
+      <div
+        style="
+          position: relative;
+          background-color: #ffffff;
+          padding: 1.25rem 1.5rem;
+          box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+            0 4px 6px -2px rgba(0, 0, 0, 0.05);
+          border: 1px solid rgba(107, 114, 128, 0.2);
+          margin: 1rem auto 0;
+          border-radius: 0.375rem;
+        "
+      >
+        <h2 style="font-size: 1rem; margin: 0 0 0.5rem; color: #5d54c1;">
+          Custom LaSuite Meet endpoints
+        </h2>
+        <p style="font-size: 0.85rem; margin: 0 0 0.75rem; color: #4b5563;">
+          Add a LaSuite Meet URL (e.g. https://meet.hysn.io/) to track
+          participants there too.
+        </p>
+        <div style="display: flex; gap: 0.5rem">
+          <input
+            id="endpoint-input"
+            type="text"
+            placeholder="https://meet.hysn.io/"
+            style="
+              flex: 1;
+              padding: 0.4rem 0.5rem;
+              border: 1px solid #d1d5db;
+              border-radius: 0.25rem;
+            "
+          />
+          <button
+            id="endpoint-add"
+            style="
+              padding: 0.4rem 0.75rem;
+              border: none;
+              border-radius: 0.25rem;
+              background-color: #5d54c1;
+              color: white;
+              cursor: pointer;
+            "
+          >
+            Add
+          </button>
+        </div>
+        <p id="endpoint-error" style="font-size: 0.8rem; color: #dc2626; margin: 0.5rem 0 0;"></p>
+        <ul id="endpoint-list" style="list-style: none; padding: 0; margin: 0.75rem 0 0;"></ul>
+      </div>
+    </div>
+    <script src="scripts/popup.js"></script>
+  </body>
+</html>
