@@ -13,21 +13,34 @@ const config = isGoogleMeet
       getNameElement: (item) => item.querySelector('span'),
       getId: (item) => item.querySelector('img').src,
       getAnchor: (item) => item.querySelector('[avatar-tooltip-id]'),
+      getList: () => document.querySelector('[aria-label="Participants"] [role="list"]'),
     }
   : {
       participantsSelector: '[role="listitem"]:has([data-attr="participants-mute"])',
       getTrigger: () =>
         document.querySelector('[data-attr^="controls-participants-"]'),
       isOpen: (trigger) => trigger.getAttribute('aria-expanded') === 'true',
-      getNameElement: (item) => item.querySelector('span:not([aria-hidden="true"])'),
+      getNameElement: (item) => item.querySelector('p.tov_ellipsis'),
       getId: (item) => item.id,
       getAnchor: (item) => item,
+      getList: () => document.querySelector('[role="list"]:has([data-attr="participants-mute"])'),
     };
 
+const TRACKED_KEY = 'meetingTrackerParticipants';
+
+const loadTracked = () => {
+  try {
+    JSON.parse(sessionStorage.getItem(TRACKED_KEY) || '[]')
+      .forEach(([id, name]) => trackedParticipants.set(id, name));
+  } catch {}
+};
+
+const saveTracked = () => {
+  sessionStorage.setItem(TRACKED_KEY, JSON.stringify([...trackedParticipants]));
+};
+
 const cleanupMarker = () => {
-  document
-    .querySelectorAll('.daily-tracker-checkbox')
-    .forEach((checkbox) => checkbox.remove());
+  document.querySelectorAll('.daily-tracker-checkbox, .tracker-clear-btn').forEach((el) => el.remove());
 
   document.querySelectorAll(config.participantsSelector).forEach((participant) => {
     const nameElement = config.getNameElement(participant);
@@ -78,15 +91,38 @@ const syncMarkers = () => {
         trackedParticipants.delete(participantId);
         nameElement.style.textDecoration = 'none';
       }
+      saveTracked();
     });
 
     anchor.prepend(checkbox);
+
+    if (!anchor.dataset.trackerClickBound) {
+      anchor.dataset.trackerClickBound = '1';
+      anchor.addEventListener('click', (e) => {
+        if (e.target.closest('button, input[type="checkbox"]')) return;
+        anchor.querySelector('.daily-tracker-checkbox')?.click();
+      });
+    }
   });
 
   // Participant left the call: drop their leftover checkbox, if any.
   document.querySelectorAll('.daily-tracker-checkbox').forEach((checkbox) => {
     if (!liveIds.has(checkbox.dataset.participantId)) checkbox.remove();
   });
+
+  const list = config.getList();
+  if (list && !list.previousElementSibling?.classList.contains('tracker-clear-btn')) {
+    const btn = document.createElement('button');
+    btn.className = 'tracker-clear-btn';
+    btn.textContent = 'Clear All Checked';
+    btn.style.cssText = 'display:block;width:100%;padding:0.4rem;margin-bottom:0.25rem;border:1px solid #d1d5db;border-radius:0.25rem;background:#fff;color:#dc2626;cursor:pointer;font-size:0.8rem;';
+    btn.addEventListener('click', () => {
+      trackedParticipants.clear();
+      saveTracked();
+      syncMarkers();
+    });
+    list.before(btn);
+  }
 };
 
 const checkSidebarState = () => {
@@ -113,6 +149,8 @@ observer.observe(document.body, {
   attributes: true,
   attributeFilter: ['aria-expanded', 'aria-pressed'],
 });
+
+loadTracked();
 
 // Injected after the panel may already be open (e.g. added as a custom
 // endpoint mid-call), so check state immediately instead of waiting for
