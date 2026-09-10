@@ -71,7 +71,10 @@ const syncMarkers = () => {
 
     const existing = anchor.querySelector('.daily-tracker-checkbox');
     if (existing) {
-      if (existing.dataset.participantId === participantId) return;
+      if (existing.dataset.participantId === participantId) {
+        existing.checked = trackedParticipants.has(participantId);
+        return;
+      }
       existing.remove();
     }
 
