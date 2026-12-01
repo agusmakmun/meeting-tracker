@@ -1,5 +1,4 @@
 const STORAGE_KEY = 'customEndpoints';
-const DEFAULT_ENDPOINT = 'https://meet.hysn.io/';
 
 const input = document.getElementById('endpoint-input');
 const addBtn = document.getElementById('endpoint-add');
@@ -37,7 +36,7 @@ const addEndpoint = async () => {
   try {
     url = new URL(input.value.trim());
   } catch {
-    errorEl.textContent = 'Enter a full URL, e.g. https://meet.hysn.io/';
+    errorEl.textContent = 'Enter a full URL, e.g. https://meet.google.com/';
     return;
   }
 
@@ -89,9 +88,4 @@ const removeEndpoint = async (hostname) => {
 };
 
 addBtn.addEventListener('click', addEndpoint);
-getEndpoints().then((endpoints) => {
-  render(endpoints);
-  // ponytail: prefill with the known default only until the user has added
-  // something themselves; after that, leave the field blank for the next entry.
-  if (endpoints.length === 0) input.value = DEFAULT_ENDPOINT;
-});
+getEndpoints().then(render);
