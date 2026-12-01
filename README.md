@@ -9,6 +9,7 @@
 ![Version](https://img.shields.io/badge/version-1.1-16a34a)
 ![Manifest V3](https://img.shields.io/badge/manifest-v3-16a34a)
 ![Chrome](https://img.shields.io/badge/browser-Chrome-16a34a?logo=googlechrome&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/license-MIT-16a34a)](LICENSE)
 
 </div>
 
@@ -38,6 +39,7 @@ It works on **Google Meet** out of the box, in any interface language, and on an
 - [Project structure](#project-structure)
 - [Support](#support)
 - [Credits](#credits)
+- [License](#license)
 
 ## Features
 
@@ -111,3 +113,7 @@ Found a bug or have a feature request? Please [open an issue](https://github.com
 ## Credits
 
 Originally created by **Fahmi Jabbar**, and rewritten by **Agus Makmun**.
+
+## License
+
+Released under the [MIT License](LICENSE).
