@@ -2,105 +2,167 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  </head>
-  <body style="width: 30rem">
-    <div
-      style="
-        position: relative;
+    <title>Meeting Tracker</title>
+    <style>
+      :root {
+        --brand: #16a34a;
+        --brand-hover: #15803d;
+        --brand-soft: #dcfce7;
+        --badge-text: #15803d;
+        --bg: #f8faf9;
+        --card: #ffffff;
+        --text: #111827;
+        --muted: #6b7280;
+        --border: #e5e7eb;
+        --danger: #dc2626;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --brand-soft: #14532d;
+          --badge-text: #86efac;
+          --bg: #111315;
+          --card: #1c1f22;
+          --text: #f3f4f6;
+          --muted: #9ca3af;
+          --border: #2e3338;
+          --danger: #f87171;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        width: 340px;
+        margin: 0;
+        padding: 16px;
+        background: var(--bg);
+        color: var(--text);
+        font: 13px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+      header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+      header img { width: 36px; height: 36px; }
+      h1 { font-size: 15px; margin: 0; }
+      .subtitle { color: var(--muted); font-size: 12px; margin: 0; }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 14px;
+        margin-bottom: 10px;
+      }
+      h2 {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin: 0 0 10px;
+      }
+      .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      .badge {
+        background: var(--brand-soft);
+        color: var(--badge-text);
+        border-radius: 999px;
+        padding: 2px 8px;
+        font-size: 11px;
+        font-weight: 600;
+      }
+      ol { margin: 0; padding-left: 18px; }
+      ol li { margin: 2px 0; }
+      .hint { color: var(--muted); font-size: 12px; margin: 0 0 10px; }
+      form { display: flex; gap: 6px; }
+      input {
+        flex: 1;
+        min-width: 0;
+        padding: 7px 10px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--bg);
+        color: var(--text);
+        font: inherit;
+      }
+      input:focus { outline: 2px solid var(--brand); outline-offset: -1px; border-color: transparent; }
+      button.primary {
+        padding: 7px 14px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--brand);
+        color: #fff;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button.primary:hover { background: var(--brand-hover); }
+      .error { color: var(--danger); font-size: 12px; margin: 6px 0 0; }
+      .error:empty { display: none; }
+      ul { list-style: none; padding: 0; margin: 10px 0 0; }
+      ul li {
         display: flex;
-        flex-direction: column;
-        justify-content: center;
-        overflow: hidden;
-        background-color: #f9fafb;
-        padding: 3rem 2.5rem;
-      "
-    >
-      <div
-        style="
-          position: absolute;
-          background: url(https://play.tailwindcss.com/img/grid.svg) center;
-          mask-image: linear-gradient(180deg, white, rgba(255, 255, 255, 0));
-        "
-      ></div>
-      <div
-        style="
-          position: relative;
-          background-color: #ffffff;
-          padding: 2.5rem 1.5rem 2rem 1.5rem;
-          box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
-            0 4px 6px -2px rgba(0, 0, 0, 0.05);
-          border: 1px solid rgba(107, 114, 128, 0.2);
-          margin: 0 auto;
-          border-radius: 0.375rem;
-          text-align: center;
-        "
-      >
-        <h1
-          style="
-            font-weight: bold;
-            font-size: 2em;
-            margin-bottom: 0.5rem;
-            color: #16a34a;
-          "
-        >
-          Meeting Tracker
-        </h1>
-        <p>
-          Open "Show Everyone" panel & click the participant checkbox to mark
-          them 😁
-        </p>
+        align-items: center;
+        justify-content: space-between;
+        padding: 6px 4px 6px 10px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        margin-top: 6px;
+      }
+      ul li.empty { justify-content: center; color: var(--muted); border-style: dashed; }
+      .remove {
+        border: 0;
+        background: none;
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1;
+        padding: 2px 6px;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      .remove:hover { color: var(--danger); background: var(--bg); }
+      footer { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; margin-top: 4px; }
+      footer a { color: var(--muted); }
+      footer a:hover { color: var(--brand); }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img src="icons/icon.svg" alt="" />
+      <div>
+        <h1>Meeting Tracker</h1>
+        <p class="subtitle">See who has given their stand-up update</p>
       </div>
-      <div
-        style="
-          position: relative;
-          background-color: #ffffff;
-          padding: 1.25rem 1.5rem;
-          box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
-            0 4px 6px -2px rgba(0, 0, 0, 0.05);
-          border: 1px solid rgba(107, 114, 128, 0.2);
-          margin: 1rem auto 0;
-          border-radius: 0.375rem;
-        "
-      >
-        <h2 style="font-size: 1rem; margin: 0 0 0.5rem; color: #16a34a;">
-          Custom LaSuite Meet endpoints
-        </h2>
-        <p style="font-size: 0.85rem; margin: 0 0 0.75rem; color: #4b5563;">
-          Add a LaSuite Meet URL (e.g. https://meet.google.com/) to track
-          participants there too.
-        </p>
-        <div style="display: flex; gap: 0.5rem">
-          <input
-            id="endpoint-input"
-            type="text"
-            placeholder="https://meet.google.com/"
-            style="
-              flex: 1;
-              padding: 0.4rem 0.5rem;
-              border: 1px solid #d1d5db;
-              border-radius: 0.25rem;
-            "
-          />
-          <button
-            id="endpoint-add"
-            style="
-              padding: 0.4rem 0.75rem;
-              border: none;
-              border-radius: 0.25rem;
-              background-color: #16a34a;
-              color: white;
-              cursor: pointer;
-            "
-          >
-            Add
-          </button>
-        </div>
-        <p id="endpoint-error" style="font-size: 0.8rem; color: #dc2626; margin: 0.5rem 0 0;"></p>
-        <ul id="endpoint-list" style="list-style: none; padding: 0; margin: 0.75rem 0 0;"></ul>
+    </header>
+
+    <section class="card">
+      <h2>How to use</h2>
+      <ol>
+        <li>Join your meeting.</li>
+        <li>Open the participants (People) panel.</li>
+        <li>Tick each person once they've given their update.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <div class="row" style="margin-bottom: 10px">
+        <h2 style="margin: 0">Google Meet</h2>
+        <span class="badge">Built in</span>
       </div>
-    </div>
+      <p class="hint" style="margin: 0">Works automatically on meet.google.com.</p>
+    </section>
+
+    <section class="card">
+      <h2>LaSuite Meet sites</h2>
+      <p class="hint">Add your LaSuite Meet address to track participants there too.</p>
+      <form id="endpoint-form">
+        <input id="endpoint-input" type="url" placeholder="https://meet.example.org" aria-label="LaSuite Meet URL" required />
+        <button id="endpoint-add" class="primary" type="submit">Add</button>
+      </form>
+      <p id="endpoint-error" class="error" role="alert"></p>
+      <ul id="endpoint-list"></ul>
+    </section>
+
+    <footer>
+      <span id="version"></span>
+      <a href="https://github.com/agusmakmun/meeting-tracker/issues" target="_blank" rel="noopener">Report an issue</a>
+    </footer>
+
     <script src="scripts/popup.js"></script>
   </body>
 </html>

@@ -1,7 +1,7 @@
 const STORAGE_KEY = 'customEndpoints';
 
 const input = document.getElementById('endpoint-input');
-const addBtn = document.getElementById('endpoint-add');
+const form = document.getElementById('endpoint-form');
 const errorEl = document.getElementById('endpoint-error');
 const listEl = document.getElementById('endpoint-list');
 
@@ -14,14 +14,22 @@ const getEndpoints = async () => {
 
 const render = (endpoints) => {
   listEl.innerHTML = '';
+  if (!endpoints.length) {
+    const empty = document.createElement('li');
+    empty.className = 'empty';
+    empty.textContent = 'No sites added yet';
+    listEl.appendChild(empty);
+    return;
+  }
   endpoints.forEach(({ hostname }) => {
     const li = document.createElement('li');
-    li.style = 'display: flex; justify-content: space-between; align-items: center; padding: 0.25rem 0;';
     li.textContent = hostname;
 
     const removeBtn = document.createElement('button');
-    removeBtn.textContent = 'Remove';
-    removeBtn.style = 'border: none; background: none; color: #dc2626; cursor: pointer; font-size: 0.8rem;';
+    removeBtn.className = 'remove';
+    removeBtn.textContent = '×';
+    removeBtn.title = `Remove ${hostname}`;
+    removeBtn.setAttribute('aria-label', `Remove ${hostname}`);
     removeBtn.addEventListener('click', () => removeEndpoint(hostname));
 
     li.appendChild(removeBtn);
@@ -36,7 +44,14 @@ const addEndpoint = async () => {
   try {
     url = new URL(input.value.trim());
   } catch {
-    errorEl.textContent = 'Enter a full URL, e.g. https://meet.google.com/';
+    errorEl.textContent = 'Enter a full URL, e.g. https://meet.example.org';
+    return;
+  }
+
+  // Google Meet is handled by the manifest content script; registering it
+  // again would inject content.js twice.
+  if (url.hostname === 'meet.google.com') {
+    errorEl.textContent = 'Google Meet is already supported. No need to add it.';
     return;
   }
 
@@ -87,5 +102,9 @@ const removeEndpoint = async (hostname) => {
   render(next);
 };
 
-addBtn.addEventListener('click', addEndpoint);
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  addEndpoint();
+});
+document.getElementById('version').textContent = `v${chrome.runtime.getManifest().version}`;
 getEndpoints().then(render);
