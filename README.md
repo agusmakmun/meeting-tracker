@@ -22,8 +22,15 @@ It works on **Google Meet** out of the box, in any interface language, and on an
 | :---: | :---: |
 | <img src="docs/demo-google-meet.png" width="400" alt="Meeting Tracker on Google Meet: participant list with checkboxes and struck-through names" /> | <img src="docs/demo-lasuite.png" width="400" alt="Meeting Tracker on LaSuite Meet: participant list with checkboxes and struck-through names" /> |
 
+## Why Meeting Tracker?
+
+**The problem:** In a daily stand-up with many people, it's easy to lose track of who has already given their update. People get skipped, someone is asked twice, and the host keeps scanning the participant list or a separate note.
+
+**The solution:** Meeting Tracker puts a checkbox next to each person in the meeting's own participant list. Tick them off as they finish, their name gets crossed out, and you can see at a glance who's still left. There's no extra tool or spreadsheet, and it resets with one click.
+
 ## Contents
 
+- [Why Meeting Tracker?](#why-meeting-tracker)
 - [Features](#features)
 - [Installation](#installation)
 - [Usage](#usage)
