@@ -1,62 +1,101 @@
-<img src="icons/icon.svg" width="80" alt="Meeting Tracker icon" />
+<div align="center">
+
+<img src="icons/icon.svg" width="96" alt="Meeting Tracker logo" />
 
 # Meeting Tracker
 
-A Chrome extension for daily stand-ups: tick off each co-worker in the meeting's participant list once they've given their update, so you always know who's left.
+**Keep track of who has given their update in your daily stand-up.**
 
-Works on **Google Meet** out of the box, and on any **LaSuite Meet** instance you add.
+![Version](https://img.shields.io/badge/version-1.1-16a34a)
+![Manifest V3](https://img.shields.io/badge/manifest-v3-16a34a)
+![Chrome](https://img.shields.io/badge/browser-Chrome-16a34a?logo=googlechrome&logoColor=white)
+
+</div>
+
+---
+
+Meeting Tracker is a lightweight Chrome extension that adds a checkbox next to every participant in your video call. Tick people off as they finish their update, and always know who is still left to speak.
+
+It works on **Google Meet** out of the box, in any interface language, and on any self-hosted **LaSuite Meet** instance you add.
 
 | Google Meet | LaSuite Meet |
 | :---: | :---: |
 | <img src="docs/demo-google-meet.png" width="400" alt="Meeting Tracker on Google Meet: participant list with checkboxes and struck-through names" /> | <img src="docs/demo-lasuite.png" width="400" alt="Meeting Tracker on LaSuite Meet: participant list with checkboxes and struck-through names" /> |
 
+## Contents
+
+- [Features](#features)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Permissions & privacy](#permissions--privacy)
+- [Project structure](#project-structure)
+- [Support](#support)
+
 ## Features
 
-- A checkbox next to every participant in the participant panel
-- Checked participants get their name struck through
-- Click anywhere on a participant row to toggle them
-- **Clear All Checked** button to reset for the next meeting
-- Checks survive a page reload (kept for the browser tab's session)
+- **Per-participant checkboxes** in the meeting's participant panel
+- **Strike-through names** for everyone who has already spoken
+- **Click anywhere on a row** to toggle a participant
+- **Clear All Checked** to reset the list for the next meeting
+- **Survives page reloads** for the duration of the browser tab
+- **Multi-platform:** Google Meet built in, LaSuite Meet via custom endpoints
 
 ## Installation
 
 1. Clone or download this repository.
 2. Open `chrome://extensions` in Chrome.
-3. Turn on **Developer mode** (top right).
-4. Click **Load unpacked** and select this folder.
+3. Enable **Developer mode** (top-right corner).
+4. Click **Load unpacked** and select the project folder.
 
-More details: [Chrome docs – Load an unpacked extension](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked).
+See the [Chrome documentation](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked) for more details.
 
-After pulling updates, click the reload icon on the extension's card in `chrome://extensions`.
+> [!TIP]
+> After pulling new changes, click the reload icon on the extension's card in `chrome://extensions`, then refresh any open meeting tabs.
 
 ## Usage
 
 ### Google Meet
 
-1. Join a meeting at `https://meet.google.com/`.
-2. Open the participant panel (**Show everyone**).
-3. Tick each person as they finish their update.
+1. Join a meeting on [meet.google.com](https://meet.google.com/).
+2. Open the **People** panel.
+3. Tick each participant as they finish their update.
 
 ### LaSuite Meet
 
-1. Click the extension icon in the toolbar.
+1. Click the Meeting Tracker icon in the Chrome toolbar.
 2. Under **Custom LaSuite Meet endpoints**, enter your instance URL (e.g. `https://meet.example.org/`) and click **Add**.
-3. Allow the site permission Chrome asks for.
-4. Open a meeting on that instance and open the participants panel. Tabs that are already open are picked up right away.
+3. Grant the site permission when Chrome asks.
+4. Join a meeting on that instance and open the participants panel. Tabs that are already open are activated immediately.
 
 To stop tracking an instance, click **Remove** next to it in the popup. This also revokes the site permission.
+
+## Permissions & privacy
+
+Meeting Tracker runs entirely in your browser. It has no backend, uses no analytics, and does not share data with third parties.
+
+| Permission | Why it is needed |
+| --- | --- |
+| `storage` | Saves your list of custom LaSuite Meet endpoints (synced via your Chrome profile) |
+| `scripting` | Activates the tracker on the LaSuite Meet sites you add |
+| `tabs` | Activates the tracker in meeting tabs that are already open |
+| Optional host access | Requested only for the specific LaSuite Meet sites you add |
+
+Checked participants are stored in the tab's session storage and are cleared when the tab is closed.
 
 ## Project structure
 
 ```
-manifest.json          Extension manifest (MV3)
-popup.html             Toolbar popup UI
-scripts/popup.js       Add/remove custom LaSuite Meet endpoints
-scripts/background.js  Restores custom endpoints after browser start or extension reload
-scripts/content.js     Adds checkboxes to the participant list
-icons/                 icon.svg (large), icon-small.svg (16–48px), PNG exports
+meeting-tracker/
+├── manifest.json            # Extension manifest (Manifest V3)
+├── popup.html               # Toolbar popup UI
+├── scripts/
+│   ├── background.js        # Restores custom endpoints on startup and reload
+│   ├── content.js           # Adds checkboxes to the participant list
+│   └── popup.js             # Adds and removes custom LaSuite Meet endpoints
+├── icons/                   # Extension icons (SVG sources and PNG exports)
+└── docs/                    # README screenshots
 ```
 
-## Questions & issues
+## Support
 
-Found a bug or have a question? Please [open an issue](https://github.com/agusmakmun/meeting-tracker/issues).
+Found a bug or have a feature request? Please [open an issue](https://github.com/agusmakmun/meeting-tracker/issues).
