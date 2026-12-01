@@ -9,7 +9,7 @@
 ![Version](https://img.shields.io/badge/version-1.1-16a34a)
 ![Manifest V3](https://img.shields.io/badge/manifest-v3-16a34a)
 ![Chrome](https://img.shields.io/badge/browser-Chrome-16a34a?logo=googlechrome&logoColor=white)
-[![License: MIT](https://img.shields.io/badge/license-MIT-16a34a)](LICENSE)
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-16a34a)](LICENSE)
 
 </div>
 
@@ -116,4 +116,4 @@ Originally created by **Fahmi Jabbar**, and rewritten by **Agus Makmun**.
 
 ## License
 
-Released under the [MIT License](LICENSE).
+Released under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for attribution.
