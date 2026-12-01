@@ -6,7 +6,9 @@ A Chrome extension for daily stand-ups: tick off each co-worker in the meeting's
 
 Works on **Google Meet** out of the box, and on any **LaSuite Meet** instance you add.
 
-<img src="docs/demo.png" width="420" alt="Meeting Tracker demo: participant list with checkboxes and struck-through names" />
+| Google Meet | LaSuite Meet |
+| :---: | :---: |
+| <img src="docs/demo-google-meet.png" width="400" alt="Meeting Tracker on Google Meet: participant list with checkboxes and struck-through names" /> | <img src="docs/demo-lasuite.png" width="400" alt="Meeting Tracker on LaSuite Meet: participant list with checkboxes and struck-through names" /> |
 
 ## Features
 
