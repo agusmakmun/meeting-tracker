@@ -37,6 +37,7 @@ It works on **Google Meet** out of the box, in any interface language, and on an
 - [Permissions & privacy](#permissions--privacy)
 - [Project structure](#project-structure)
 - [Support](#support)
+- [Credits](#credits)
 
 ## Features
 
@@ -106,3 +107,7 @@ meeting-tracker/
 ## Support
 
 Found a bug or have a feature request? Please [open an issue](https://github.com/agusmakmun/meeting-tracker/issues).
+
+## Credits
+
+Originally created by **Fahmi Jabbar**, and rewritten by **Agus Makmun**.
