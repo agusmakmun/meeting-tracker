@@ -5,15 +5,18 @@ const isGoogleMeet = location.hostname === 'meet.google.com';
 
 // ponytail: two known DOMs (Google Meet, LaSuite Meet). Custom endpoints added
 // via the popup are LaSuite instances, so anything non-Google uses the LaSuite config.
+// Google Meet aria-labels are localized ("Participants" / "Peserta" / ...), so
+// match on data-participant-id instead and treat "list rendered" as panel open.
+const googleListSelector = '[role="list"]:has(> [role="listitem"][data-participant-id])';
 const config = isGoogleMeet
   ? {
-      participantsSelector: '[aria-label="Participants"] [role="listitem"]',
-      getTrigger: () => document.querySelector('[aria-label="Show everyone"]'),
-      isOpen: (trigger) => trigger.getAttribute('aria-pressed') === 'true',
+      participantsSelector: '[role="listitem"][data-participant-id]',
+      getTrigger: () => document.body,
+      isOpen: () => !!document.querySelector(googleListSelector),
       getNameElement: (item) => item.querySelector('span'),
       getId: (item) => item.querySelector('img').src,
       getAnchor: (item) => item.querySelector('[avatar-tooltip-id]'),
-      getList: () => document.querySelector('[aria-label="Participants"] [role="list"]'),
+      getList: () => document.querySelector(googleListSelector),
     }
   : {
       participantsSelector: '[role="listitem"]:has([data-attr="participants-mute"])',
